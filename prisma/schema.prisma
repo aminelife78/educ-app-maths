@@ -1,0 +1,63 @@
+// Prisma schema for PostgreSQL
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Exercise {
+  id                    String     @id @default(cuid())
+  title                 String
+  className             String     // Nom de la classe (ex: 2ASSP1, 1ASSP1, AGORA)
+  level                 String     // Niveau: seconde, premiere, terminale
+  chapter               String     // Nom du chapitre
+  professionalSituation String
+  code                  String     @unique // Code de partage
+  questions             Question[]
+  students              Student[]  // Élèves connectés à cet exercice
+  createdAt             DateTime   @default(now())
+  updatedAt             DateTime   @updatedAt
+}
+
+model Question {
+  id             String          @id @default(cuid())
+  content        String
+  expectedAnswer String          // Réponse attendue par le professeur
+  showAnswer     Boolean         @default(false) // Visibilité pour les élèves
+  exerciseId     String
+  order          Int             @default(0)
+  exercise       Exercise        @relation(fields: [exerciseId], references: [id], onDelete: Cascade)
+  studentAnswers StudentAnswer[]
+  createdAt      DateTime        @default(now())
+  updatedAt      DateTime        @updatedAt
+}
+
+model Student {
+  id           String          @id @default(cuid())
+  nickname     String          // Surnom de l'élève
+  className    String          // Classe de l'élève (ex: 2ASSP1, 1ASSP1, AGORA)
+  sessionId    String          @unique // ID de session unique
+  exerciseId   String
+  exercise     Exercise        @relation(fields: [exerciseId], references: [id], onDelete: Cascade)
+  answers      StudentAnswer[]
+  connectedAt  DateTime        @default(now())
+  lastActiveAt DateTime        @default(now())
+
+  @@unique([exerciseId, nickname]) // Un surnom unique par exercice
+}
+
+model StudentAnswer {
+  id         String   @id @default(cuid())
+  content    String
+  questionId String
+  studentId  String   // Référence vers Student
+  question   Question @relation(fields: [questionId], references: [id], onDelete: Cascade)
+  student    Student  @relation(fields: [studentId], references: [id], onDelete: Cascade)
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  @@unique([questionId, studentId])
+}

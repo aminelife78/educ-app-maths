@@ -1,0 +1,554 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 222.2 84% 4.9%;
+    --card: 0 0% 100%;
+    --card-foreground: 222.2 84% 4.9%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 222.2 84% 4.9%;
+    --primary: 222.2 47.4% 11.2%;
+    --primary-foreground: 210 40% 98%;
+    --secondary: 210 40% 96%;
+    --secondary-foreground: 222.2 84% 4.9%;
+    --muted: 210 40% 96%;
+    --muted-foreground: 215.4 16.3% 46.9%;
+    --accent: 210 40% 96%;
+    --accent-foreground: 222.2 84% 4.9%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 214.3 31.8% 91.4%;
+    --input: 214.3 31.8% 91.4%;
+    --ring: 222.2 84% 4.9%;
+    --radius: 0.5rem;
+    --chart-1: 12 76% 61%;
+    --chart-2: 173 58% 39%;
+    --chart-3: 197 37% 24%;
+    --chart-4: 43 74% 66%;
+    --chart-5: 27 87% 67%;
+  }
+
+  .dark {
+    --background: 222.2 84% 4.9%;
+    --foreground: 210 40% 98%;
+    --card: 222.2 84% 4.9%;
+    --card-foreground: 210 40% 98%;
+    --popover: 222.2 84% 4.9%;
+    --popover-foreground: 210 40% 98%;
+    --primary: 210 40% 98%;
+    --primary-foreground: 222.2 47.4% 11.2%;
+    --secondary: 217.2 32.6% 17.5%;
+    --secondary-foreground: 210 40% 98%;
+    --muted: 217.2 32.6% 17.5%;
+    --muted-foreground: 215 20.2% 65.1%;
+    --accent: 217.2 32.6% 17.5%;
+    --accent-foreground: 210 40% 98%;
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 217.2 32.6% 17.5%;
+    --input: 217.2 32.6% 17.5%;
+    --ring: 212.7 26.8% 83.9%;
+    --chart-1: 220 70% 50%;
+    --chart-2: 160 60% 45%;
+    --chart-3: 30 80% 55%;
+    --chart-4: 280 65% 60%;
+    --chart-5: 340 75% 55%;
+  }
+
+  
+}
+
+
+
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+/* Styles pour les tableaux dans le contenu affiché */
+.content-display table {
+  border-collapse: collapse !important;
+  border: 2px solid #374151 !important;
+  width: 100% !important;
+  margin: 1rem 0 !important;
+  background-color: white !important;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1) !important;
+}
+
+.content-display table th,
+.content-display table td {
+  border: 2px solid #374151 !important;
+  padding: 12px 16px !important;
+  text-align: left !important;
+  vertical-align: top !important;
+}
+
+.content-display table th {
+  background-color: #f3f4f6 !important;
+  font-weight: 600 !important;
+  color: #1f2937 !important;
+  border-bottom: 3px solid #374151 !important;
+}
+
+.content-display table tbody tr:nth-child(even) {
+  background-color: #f9fafb !important;
+}
+
+.content-display table tbody tr:hover {
+  background-color: #f3f4f6 !important;
+}
+
+/* Styles pour les tableaux TipTap */
+.ProseMirror table {
+  border-collapse: collapse !important;
+  border: 2px solid #374151 !important;
+  width: 100% !important;
+  margin: 1rem 0 !important;
+  background-color: white !important;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1) !important;
+}
+
+.ProseMirror table th,
+.ProseMirror table td {
+  border: 2px solid #374151 !important;
+  padding: 12px 16px !important;
+  text-align: left !important;
+  vertical-align: top !important;
+  min-width: 100px !important;
+}
+
+.ProseMirror table th {
+  background-color: #f3f4f6 !important;
+  font-weight: 600 !important;
+  color: #1f2937 !important;
+  border-bottom: 3px solid #374151 !important;
+}
+
+.ProseMirror table tbody tr:nth-child(even) {
+  background-color: #f9fafb !important;
+}
+
+.ProseMirror table tbody tr:hover {
+  background-color: #f3f4f6 !important;
+}
+
+/* Styles généraux pour tous les tableaux HTML */
+table {
+  border-collapse: collapse !important;
+  border: 2px solid #374151 !important;
+  width: 100% !important;
+  margin: 1rem 0 !important;
+  background-color: white !important;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1) !important;
+}
+
+table th,
+table td {
+  border: 2px solid #374151 !important;
+  padding: 12px 16px !important;
+  text-align: left !important;
+  vertical-align: top !important;
+}
+
+table th {
+  background-color: #f3f4f6 !important;
+  font-weight: 600 !important;
+  color: #1f2937 !important;
+  border-bottom: 3px solid #374151 !important;
+}
+
+table tbody tr:nth-child(even) {
+  background-color: #f9fafb !important;
+}
+
+table tbody tr:hover {
+  background-color: #f3f4f6 !important;
+}
+
+/* Wrapper pour le défilement horizontal des tableaux */
+.table-wrapper {
+  overflow-x: auto !important;
+  margin: 1rem 0 !important;
+  border-radius: 8px !important;
+  
+}
+
+/* Styles pour le mode plein écran */
+.fullscreen-overlay {
+  position: fixed !important;
+  top: 0 !important;
+  left: 0 !important;
+  right: 0 !important;
+  bottom: 0 !important;
+  background-color: white !important;
+  z-index: 9999 !important;
+  overflow-y: auto !important;
+}
+
+.fullscreen-content {
+  min-height: 100vh !important;
+  padding: 0 !important;
+}
+
+.fullscreen-header {
+  position: sticky !important;
+  top: 0 !important;
+  background-color: white !important;
+  border-bottom: 1px solid #e5e7eb !important;
+  padding: 1.5rem 2rem !important;
+  box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1) !important;
+  z-index: 10 !important;
+}
+
+.fullscreen-content .space-y-8 {
+  padding: 2rem !important;
+  max-width: none !important;
+}
+
+/* Tableaux plus grands en mode plein écran */
+.fullscreen-content table {
+  font-size: 1.1rem !important;
+}
+
+.fullscreen-content table th,
+.fullscreen-content table td {
+  padding: 16px 20px !important;
+}
+
+/* Responsive design pour les tableaux */
+@media (max-width: 768px) {
+  .table-wrapper {
+    margin: 0.5rem 0 !important;
+  }
+
+  table th,
+  table td {
+    padding: 8px 12px !important;
+    font-size: 0.9rem !important;
+  }
+
+  .content-display table th,
+  .content-display table td {
+    padding: 8px 12px !important;
+    font-size: 0.9rem !important;
+  }
+
+  .ProseMirror table th,
+  .ProseMirror table td {
+    padding: 8px 12px !important;
+    font-size: 0.9rem !important;
+    min-width: 80px !important;
+  }
+}
+
+/* Styles pour l'éditeur TipTap */
+.ProseMirror {
+  outline: none !important;
+  padding: 1rem !important;
+  min-height: 200px !important;
+}
+
+.ProseMirror p {
+  margin: 0.5rem 0 !important;
+}
+
+.ProseMirror h1,
+.ProseMirror h2,
+.ProseMirror h3,
+.ProseMirror h4,
+.ProseMirror h5,
+.ProseMirror h6 {
+  margin: 1rem 0 0.5rem 0 !important;
+  font-weight: 600 !important;
+}
+
+.ProseMirror ul,
+.ProseMirror ol {
+  padding-left: 1.5rem !important;
+  margin: 0.5rem 0 !important;
+}
+
+.ProseMirror li {
+  margin: 0.25rem 0 !important;
+}
+
+.ProseMirror blockquote {
+  border-left: 4px solid #d1d5db !important;
+  padding-left: 1rem !important;
+  margin: 1rem 0 !important;
+  font-style: italic !important;
+  color: #6b7280 !important;
+}
+
+.ProseMirror code {
+  background-color: #f3f4f6 !important;
+  padding: 0.25rem 0.5rem !important;
+  border-radius: 0.25rem !important;
+  font-family: "Courier New", monospace !important;
+  font-size: 0.9em !important;
+}
+
+.ProseMirror pre {
+  background-color: #1f2937 !important;
+  color: #f9fafb !important;
+  padding: 1rem !important;
+  border-radius: 0.5rem !important;
+  overflow-x: auto !important;
+  margin: 1rem 0 !important;
+}
+
+.ProseMirror pre code {
+  background-color: transparent !important;
+  padding: 0 !important;
+  color: inherit !important;
+}
+
+/* Styles pour les formules mathématiques */
+.math-field {
+  border: 1px solid #d1d5db !important;
+  border-radius: 0.375rem !important;
+  padding: 0.5rem !important;
+  background-color: white !important;
+  min-height: 2.5rem !important;
+  font-size: 1.1rem !important;
+}
+
+.math-field:focus {
+  outline: none !important;
+  border-color: #3b82f6 !important;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1) !important;
+}
+
+/* Styles pour les éléments mathématiques dans le contenu */
+.content-display .math,
+.content-display math {
+  display: inline-block !important;
+  margin: 0.25rem !important;
+  font-size: 1.1em !important;
+}
+
+.content-display .math-display,
+.content-display math[display="block"] {
+  display: block !important;
+  text-align: center !important;
+  margin: 1rem 0 !important;
+  font-size: 1.2em !important;
+}
+/* globals.css - Styles pour TipTap */
+
+/* Styles de base pour ProseMirror */
+.ProseMirror {
+  white-space: pre-wrap;
+  outline: none !important;
+  caret-color: #374151;
+}
+
+/* Styles pour les listes */
+.prose-bullet-list {
+  list-style-type: disc;
+  padding-left: 1.5rem;
+  margin: 1rem 0;
+}
+
+.prose-ordered-list {
+  list-style-type: decimal;
+  padding-left: 1.5rem;
+  margin: 1rem 0;
+}
+
+.prose-list-item {
+  margin: 0.5rem 0;
+  line-height: 1.6;
+}
+
+.prose-bullet-list .prose-list-item {
+  display: list-item;
+}
+
+.prose-ordered-list .prose-list-item {
+  display: list-item;
+}
+
+/* Styles pour les tableaux */
+.prose-table {
+  border-collapse: collapse;
+  width: 100%;
+  margin: 1rem 0;
+  border: 1px solid #d1d5db;
+}
+
+.prose-table-row {
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.prose-table-header {
+  background-color: #f9fafb;
+  font-weight: 600;
+  padding: 0.75rem;
+  text-align: left;
+  border: 1px solid #d1d5db;
+}
+
+.prose-table-cell {
+  padding: 0.75rem;
+  border: 1px solid #d1d5db;
+  vertical-align: top;
+}
+
+/* Styles pour les citations */
+.ProseMirror blockquote {
+  border-left: 4px solid #e5e7eb;
+  padding-left: 1rem;
+  margin: 1rem 0;
+  font-style: italic;
+  color: #6b7280;
+}
+
+/* Styles pour les titres */
+.ProseMirror h1 {
+  font-size: 2rem;
+  font-weight: bold;
+  margin: 1.5rem 0 1rem 0;
+  line-height: 1.2;
+}
+
+.ProseMirror h2 {
+  font-size: 1.5rem;
+  font-weight: bold;
+  margin: 1.25rem 0 0.75rem 0;
+  line-height: 1.3;
+}
+
+.ProseMirror h3 {
+  font-size: 1.25rem;
+  font-weight: bold;
+  margin: 1rem 0 0.5rem 0;
+  line-height: 1.4;
+}
+
+/* Styles pour les paragraphes */
+.ProseMirror p {
+  margin: 0.75rem 0;
+  line-height: 1.6;
+}
+
+/* Styles pour les images */
+.ProseMirror img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 0.5rem;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+  margin: 1rem 0;
+}
+
+/* Styles pour les formules mathématiques */
+.math-formula {
+  -webkit-user-select: all;
+  user-select: all;
+  cursor: pointer;
+}
+
+.math-formula:hover {
+  background: linear-gradient(135deg, #e6f3ff 0%, #d1e9ff 100%) !important;
+  border-color: #2563eb !important;
+}
+
+/* Alignement du texte */
+.ProseMirror [style*="text-align: center"] {
+  text-align: center;
+}
+
+.ProseMirror [style*="text-align: right"] {
+  text-align: right;
+}
+
+.ProseMirror [style*="text-align: justify"] {
+  text-align: justify;
+}
+
+/* Sélection dans l'éditeur */
+.ProseMirror ::selection {
+  background: rgba(59, 130, 246, 0.2);
+}
+
+/* Focus sur les cellules de tableau */
+.ProseMirror .selectedCell {
+  background: rgba(59, 130, 246, 0.1);
+  outline: 2px solid #3b82f6;
+}
+
+/* Styles pour les éléments vides */
+.ProseMirror .is-empty::before {
+  content: attr(data-placeholder);
+  float: left;
+  color: #9ca3af;
+  pointer-events: none;
+  height: 0;
+}
+
+
+
+
+
+
+
+
+@layer utilities {
+  .prewrap {
+    white-space: pre-wrap;
+  }
+}
+
+.prose p,
+.prose li,
+.prose h1,
+.prose h2,
+.prose h3 {
+  white-space: pre-wrap;
+}
+
+
+
+
+
+
+
+
+
+
+
+/* ✅ Corrige le centrage des images */
+.prose img[data-align="center"] {
+  display: block;
+  margin-left: auto;
+  margin-right: auto;
+  float: none !important;
+}
+
+/* ✅ Corrige les listes */
+.prose ul {
+  list-style-type: disc !important;
+  padding-left: 1.5rem;
+}
+.prose ol {
+  list-style-type: decimal !important;
+  padding-left: 1.5rem;
+}
+
+
+
+
+
+
+
+
+
+

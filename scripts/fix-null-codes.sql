@@ -1,0 +1,3 @@
+-- Script pour corriger les codes null dans MongoDB
+-- Ce script sera exécuté automatiquement par l'API
+-- Pas besoin d'exécution manuelle
